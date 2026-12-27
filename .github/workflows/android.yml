@@ -1,6 +1,6 @@
 name: Build Android APK (Godot 4.3)
-on:
 
+on:
   workflow_dispatch:
 
 permissions:
@@ -35,10 +35,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          PRESETS="$PROJECT_DIR/export_presets.cfg"
-          if [ ! -f "$PRESETS" ]; then
-            cat > "$PRESETS" <<'EOF'
-          [preset.0]
+          python3 - <<'PY'
+          import os
+          project_dir = os.environ["PROJECT_DIR"]
+          presets_path = os.path.join(project_dir, "export_presets.cfg")
+          if not os.path.exists(presets_path):
+              content = """[preset.0]
 
           name="Android"
           platform="Android"
@@ -68,8 +70,10 @@ jobs:
           keystore/release=""
           keystore/release_user=""
           keystore/release_password=""
-          EOF
-          fi
+          """
+              with open(presets_path, "w", encoding="utf-8") as f:
+                  f.write(content.replace("\n          ", "\n").lstrip())
+          PY
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
