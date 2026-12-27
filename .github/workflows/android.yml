@@ -38,37 +38,37 @@ jobs:
           PRESETS="$PROJECT_DIR/export_presets.cfg"
           if [ ! -f "$PRESETS" ]; then
             cat > "$PRESETS" <<'EOF'
-[preset.0]
+          [preset.0]
 
-name="Android"
-platform="Android"
-runnable=true
-dedicated_server=false
-custom_features=""
-export_filter="all_resources"
-include_filter=""
-exclude_filter=""
-export_path="build/nepal-run-horaa.apk"
-encryption_include_filters=""
-encryption_exclude_filters=""
-encrypt_pck=false
-encrypt_directory=false
+          name="Android"
+          platform="Android"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/nepal-run-horaa.apk"
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
 
-[preset.0.options]
+          [preset.0.options]
 
-custom_template/debug=""
-custom_template/release=""
-package/unique_name="com.horaa.nepalrun"
-package/name="NEPAL RUN: HORAA UNLIMITED EDITION"
-architectures/arm64-v8a=true
-architectures/armeabi-v7a=false
-keystore/debug=""
-keystore/debug_user=""
-keystore/debug_password=""
-keystore/release=""
-keystore/release_user=""
-keystore/release_password=""
-EOF
+          custom_template/debug=""
+          custom_template/release=""
+          package/unique_name="com.horaa.nepalrun"
+          package/name="NEPAL RUN: HORAA UNLIMITED EDITION"
+          architectures/arm64-v8a=true
+          architectures/armeabi-v7a=false
+          keystore/debug=""
+          keystore/debug_user=""
+          keystore/debug_password=""
+          keystore/release=""
+          keystore/release_user=""
+          keystore/release_password=""
+          EOF
           fi
 
       - name: Setup Java 17
