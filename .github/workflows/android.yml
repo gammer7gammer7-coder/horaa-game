@@ -1,6 +1,6 @@
 name: Build Android APK (Godot 4.3)
-
 on:
+
   workflow_dispatch:
 
 permissions:
